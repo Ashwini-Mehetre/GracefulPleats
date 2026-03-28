@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B — Pastel Elegance | GracefulPleats</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blush: #F4C2C2;
+  --dusty-rose: #C9A0A0;
+  --sage: #B2BDA0;
+  --offwhite: #FEFCF8;
+  --brown: #4A3728;
+  --light-pink: #FFF0F0;
+  --soft-cream: #FDF8F3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--brown);
+  background: var(--offwhite);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(254,252,248,0.95);
+  backdrop-filter: blur(12px);
+  padding: 1.2rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(201,160,160,0.2);
+}
+nav .logo {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--dusty-rose);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+nav ul { list-style: none; display: flex; gap: 2.5rem; }
+nav ul li a {
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+nav ul li a:hover { color: var(--dusty-rose); }
+nav .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+nav .hamburger span { width: 25px; height: 2px; background: var(--dusty-rose); transition: 0.3s; }
+
+/* HERO — SPLIT SCREEN */
+.hero {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hero-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 4rem 5rem;
+  background: var(--soft-cream);
+  position: relative;
+}
+.hero-text::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(244,194,194,0.3), transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-text h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--brown);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.hero-text h1 span {
+  color: var(--dusty-rose);
+  font-style: italic;
+}
+.hero-text p {
+  color: rgba(74,55,40,0.7);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 450px;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.btn-rose {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--dusty-rose);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  transition: all 0.3s;
+  position: relative;
+  width: fit-content;
+}
+.btn-rose:hover {
+  background: var(--brown);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(201,160,160,0.3);
+}
+.hero-image {
+  background: url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1000&q=80') center/cover;
+  position: relative;
+}
+.hero-image::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--soft-cream), transparent 30%);
+}
+
+/* PETAL DIVIDER */
+.petal-divider {
+  text-align: center;
+  padding: 2.5rem 0;
+  font-size: 1.5rem;
+  color: var(--blush);
+  letter-spacing: 10px;
+}
+
+/* SECTION COMMON */
+section { padding: 6rem 2rem; }
+.section-label {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 0.75rem;
+  color: var(--sage);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.section-title {
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--brown);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.section-subtitle {
+  text-align: center;
+  color: rgba(74,55,40,0.6);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* SERVICES */
+.services { background: var(--offwhite); }
+.services-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.service-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.4s;
+  box-shadow: 0 2px 20px rgba(74,55,40,0.04);
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(201,160,160,0.15);
+}
+.service-icon {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: var(--light-pink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1.5rem;
+}
+.service-card h3 {
+  font-size: 1.4rem;
+  color: var(--brown);
+  margin-bottom: 1rem;
+}
+.service-card p {
+  font-size: 0.95rem;
+  color: rgba(74,55,40,0.6);
+  line-height: 1.7;
+}
+
+/* GALLERY — HORIZONTAL SCROLL */
+.gallery {
+  background: var(--light-pink);
+  padding: 6rem 0;
+  overflow: hidden;
+}
+.gallery-scroll {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gallery-scroll::-webkit-scrollbar { display: none; }
+.gallery-card {
+  flex: 0 0 380px;
+  height: 520px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: start;
+  transition: transform 0.4s;
+}
+.gallery-card:hover { transform: scale(1.02); }
+.gallery-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.gallery-card .caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(74,55,40,0.8), transparent);
+  color: white;
+}
+.gallery-card .caption h4 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+.gallery-card .caption p {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.gallery-hint {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--dusty-rose);
+  letter-spacing: 2px;
+}
+
+/* ABOUT */
+.about { background: var(--offwhite); }
+.about-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.about-image {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(201,160,160,0.2);
+}
+.about-image img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+}
+.about-text h2 {
+  font-size: 2.5rem;
+  color: var(--brown);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+.about-text p {
+  color: rgba(74,55,40,0.65);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--dusty-rose);
+}
+.about-tags {
+  display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem;
+}
+.about-tags span {
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  background: var(--light-pink);
+  font-size: 0.8rem;
+  color: var(--dusty-rose);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  background: var(--soft-cream);
+  padding: 6rem 2rem;
+  position: relative;
+}
+.testimonials-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+.testimonial-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 25px rgba(74,55,40,0.05);
+  position: relative;
+}
+.testimonial-card::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--blush);
+  position: absolute;
+  top: 10px; left: 20px;
+  line-height: 1;
+}
+.testimonial-card p {
+  color: rgba(74,55,40,0.7);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-card .author {
+  display: flex; align-items: center; gap: 1rem;
+}
+.author-avatar {
+  width: 45px; height: 45px;
+  border-radius: 50%;
+  background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 700;
+}
+.author-info strong { color: var(--brown); font-size: 0.95rem; }
+.author-info span { display: block; color: var(--sage); font-size: 0.8rem; }
+.stars { color: var(--dusty-rose); margin-bottom: 1rem; letter-spacing: 3px; font-size: 0.9rem; }
+
+/* CONTACT */
+.contact { background: var(--offwhite); padding: 6rem 2rem; }
+.contact-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--brown);
+  margin-bottom: 1rem;
+}
+.contact-info p {
+  color: rgba(74,55,40,0.6);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.contact-detail {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.contact-detail .icon {
+  width: 45px; height: 45px;
+  background: var(--light-pink);
+  color: var(--dusty-rose);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(201,160,160,0.3);
+  border-radius: 12px;
+  background: white;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--dusty-rose);
+}
+.contact-form textarea { height: 140px; resize: vertical; }
+.btn-rose-solid {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--dusty-rose);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-rose-solid:hover {
+  background: var(--brown);
+  box-shadow: 0 10px 30px rgba(201,160,160,0.3);
+}
+
+/* FOOTER */
+footer {
+  background: var(--brown);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 2.5rem;
+  font-size: 0.85rem;
+}
+footer span { color: var(--blush); }
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FLOATING PETALS */
+.petals-container {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: var(--blush);
+  border-radius: 50% 0 50% 50%;
+  opacity: 0;
+  animation: petal-fall 8s infinite ease-in-out;
+}
+@keyframes petal-fall {
+  0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+  10% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg) translateX(100px); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  nav .hamburger { display: flex; }
+  nav.open ul {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: rgba(254,252,248,0.98);
+    padding: 2rem;
+    gap: 1.5rem;
+    border-top: 1px solid rgba(201,160,160,0.2);
+  }
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { height: 50vh; }
+  .hero-text { padding: 6rem 2rem 3rem; }
+  .gallery-card { flex: 0 0 300px; height: 420px; }
+  .about-wrapper { grid-template-columns: 1fr; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<div class="petals-container" id="petals"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">GracefulPleats</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navbar').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>The Art of<br><span>Graceful</span><br>Pleating</h1>
+    <p>Effortless elegance, one pleat at a time. Expert saree pre-pleating & drapery for the modern Indian woman.</p>
+    <a href="#contact" class="btn-rose">Explore Our Services</a>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<!-- DIVIDER -->
+<div class="petal-divider">❀ ❀ ❀</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle">From pre-pleating to professional draping, we make saree wearing a joyful experience.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">✨</div>
+      <h3>Saree Pre-Pleating</h3>
+      <p>Ready-to-wear pleating for a flawless drape in minutes. Perfect for busy mornings and special occasions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👗</div>
+      <h3>Saree Draping</h3>
+      <p>Professional draping tailored for weddings, festivals, and every celebration that calls for elegance.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📦</div>
+      <h3>Box Folding</h3>
+      <p>Preserve your precious sarees with our traditional box folding technique for lasting beauty.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <h3>Saree Ironing</h3>
+      <p>Gentle, expert pressing to bring your saree back to its original glory and lustre.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏡</div>
+      <h3>At-Home Draping</h3>
+      <p>We bring the studio to you. Professional draping in the comfort of your own home.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎀</div>
+      <h3>Workshops</h3>
+      <p>Learn the art of saree draping in our intimate, hands-on workshops for all skill levels.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-label">Inspiration</div>
+  <h2 class="section-title">Our Showcase</h2>
+  <p class="section-subtitle" style="color:rgba(74,55,40,0.6);">Swipe through our collection of beautifully draped sarees</p>
+  <div class="gallery-scroll">
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Bridal saree">
+      <div class="caption"><h4>Bridal Elegance</h4><p>Traditional bridal draping</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80" alt="Silk saree">
+      <div class="caption"><h4>Silk Splendor</h4><p>Rich Banarasi collection</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600&q=80" alt="Festive saree">
+      <div class="caption"><h4>Festive Grace</h4><p>Celebration-ready pleats</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1609748340878-4301e88bfcf2?w=600&q=80" alt="Contemporary drape">
+      <div class="caption"><h4>Modern Drapes</h4><p>Contemporary fusion styles</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80" alt="Designer saree">
+      <div class="caption"><h4>Designer Touch</h4><p>Handcrafted perfection</p></div>
+    </div>
+    <div class="gallery-card">
+      <img src="https://images.unsplash.com/photo-1583391733975-7c78276477e2?w=600&q=80" alt="Evening saree">
+      <div class="caption"><h4>Evening Charm</h4><p>Cocktail & evening styles</p></div>
+    </div>
+  </div>
+  <div class="gallery-hint">← SWIPE TO EXPLORE →</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Our Journey</div>
+  <h2 class="section-title">About GracefulPleats</h2>
+  <div class="about-wrapper">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600&q=80" alt="Founder">
+    </div>
+    <div class="about-text reveal">
+      <h2>Weaving Dreams<br>Into Every Fold</h2>
+      <p>Born from a passion for preserving the timeless beauty of Indian draping, GracefulPleats is the creation of a woman who believes every saree has a story to tell. Our founder's decade-long journey has been one of love, artistry, and an unwavering commitment to making every woman feel extraordinary.</p>
+      <p>We blend tradition with modern convenience, bringing the magic of perfect pleating to your doorstep. Every fold is a labor of love.</p>
+      <div class="signature">— Ashwini Mehetre</div>
+      <div class="about-tags">
+        <span>10+ YEARS</span>
+        <span>5000+ SAREES</span>
+        <span>BRIDAL SPECIALIST</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label">Love Letters</div>
+  <h2 class="section-title">Words From Our Clients</h2>
+  <p class="section-subtitle">Heartfelt stories from the women we've had the joy of serving</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"She made my wedding saree look like it was draped by angels. Every pleat was perfect. I felt like a queen the entire day!"</p>
+      <div class="author">
+        <div class="author-avatar">M</div>
+        <div class="author-info"><strong>Madhuri R.</strong><span>Bride, Hyderabad</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"The pre-pleating service is a game-changer! As a working mom, this saves me so much time. My sarees always look incredible."</p>
+      <div class="author">
+        <div class="author-avatar">D</div>
+        <div class="author-info"><strong>Divya K.</strong><span>Working Professional</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Attended her workshop and now I can drape a saree myself! Such a patient and talented teacher. Highly recommend to everyone!"</p>
+      <div class="author">
+        <div class="author-avatar">L</div>
+        <div class="author-info"><strong>Lakshmi P.</strong><span>Workshop Attendee</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Say Hello</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="section-subtitle">We'd love to help you with your next saree moment</p>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <h3>Let's Connect</h3>
+      <p>Whether it's your big day or a casual celebration, reach out and let's make your saree experience effortless.</p>
+      <div class="contact-detail">
+        <div class="icon">📍</div>
+        <div>
+          <strong>Our Studio</strong><br>
+          <span style="color:rgba(74,55,40,0.6);">Madhura Nagar, Ameerpet, Hyderabad, TS-500038</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">📞</div>
+        <div>
+          <strong>Call / WhatsApp</strong><br>
+          <span style="color:rgba(74,55,40,0.6);">+91 98765 43210</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">✉️</div>
+        <div>
+          <strong>Email</strong><br>
+          <span style="color:rgba(74,55,40,0.6);">hello@gracefulpleats.com</span>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="event.preventDefault();">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="tel" placeholder="Your Phone">
+      <textarea placeholder="Tell us about your requirement..."></textarea>
+      <button type="submit" class="btn-rose-solid">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>GracefulPleats</span> — Where tradition meets modern grace.</p>
+</footer>
+
+<script>
+// Floating petals
+const petals = document.getElementById('petals');
+for (let i = 0; i < 15; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDelay = Math.random() * 8 + 's';
+  p.style.animationDuration = (6 + Math.random() * 6) + 's';
+  p.style.transform = `scale(${0.5 + Math.random()})`;
+  petals.appendChild(p);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
